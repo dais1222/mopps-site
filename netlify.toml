@@ -1,0 +1,27 @@
+[build]
+  publish = "."
+
+# www.mopps.co.jp → mopps.co.jp に301リダイレクト（SEO最適化）
+[[redirects]]
+  from = "https://www.mopps.co.jp/*"
+  to = "https://mopps.co.jp/:splat"
+  status = 301
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

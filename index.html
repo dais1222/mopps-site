@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MOPPs｜公費負担で実現する0円選挙｜京都大学院生発の選挙支援</title>
+<meta name="description" content="選挙カー・ポスター・ビラを公費負担のみで実現。候補者の持ち出し0円で選挙活動をサポート。京都大学院生による専門的・法的にも安心の選挙支援サービス。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue-deep:#0a4ea3;
+  --blue:#1976d2;
+  --blue-bright:#2196f3;
+  --blue-light:#64b5f6;
+  --blue-pale:#e3f2fd;
+  --blue-mist:#f5fafe;
+  --accent-start:#ff8a4c;
+  --accent-end:#ff3b7a;
+  --accent:#ff4d6d;
+  --ink:#0d2340;
+  --ink-soft:#42526e;
+  --gray:#6b7a8f;
+  --line:#e3eaf3;
+  --white:#ffffff;
+  --shadow-sm:0 2px 8px rgba(13,35,64,.06);
+  --shadow:0 12px 32px rgba(13,35,64,.10);
+  --shadow-lg:0 24px 60px rgba(13,35,64,.16);
+  --radius:18px;
+  --radius-lg:28px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Sans JP','Hiragino Sans',sans-serif;
+  color:var(--ink);
+  background:#fff;
+  line-height:1.8;
+  letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+.en{font-family:'Montserrat',sans-serif;letter-spacing:.08em}
+
+.header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(255,255,255,.85);
+  backdrop-filter:saturate(180%) blur(14px);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid rgba(227,234,243,.6);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:9px}
+.logo-img{width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 3px 8px rgba(255,75,122,.25))}
+.logo-text{display:flex;flex-direction:column;line-height:1.1}
+.logo-text strong{font-size:14px;font-weight:900;letter-spacing:.04em}
+.logo-text span{font-size:9.5px;color:var(--gray);font-weight:500}
+.brand-headline{
+  font-family:'Montserrat',sans-serif;
+  font-size:clamp(48px,7.5vw,96px);
+  font-weight:900;letter-spacing:-.04em;line-height:1;
+  background:linear-gradient(135deg,var(--accent-start) 0%,var(--accent-end) 50%,var(--blue-bright) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  margin-bottom:18px;
+  text-shadow:0 4px 30px rgba(255,75,122,.10);
+}
+.brand-headline .small{font-size:.55em;letter-spacing:.04em;font-weight:800;vertical-align:middle}
+.nav-links{display:flex;gap:34px;align-items:center}
+.nav-links a{font-size:14.5px;font-weight:500;color:var(--ink-soft);transition:.2s}
+.nav-links a:hover{color:var(--blue)}
+.nav-cta{
+  padding:11px 22px;border-radius:999px;
+  background:linear-gradient(135deg,var(--blue) 0%,var(--blue-bright) 100%);
+  color:#fff!important;font-weight:700;font-size:14px;
+  box-shadow:0 8px 20px rgba(25,118,210,.30);
+  transition:.2s;
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(25,118,210,.4)}
+.nav-toggle{display:none;background:none;border:0;cursor:pointer;width:40px;height:40px}
+.nav-toggle span{display:block;width:22px;height:2px;background:var(--ink);margin:5px auto;transition:.3s}
+
+.hero{
+  position:relative;
+  padding:140px 0 100px;
+  background:
+    radial-gradient(ellipse at 80% 10%, rgba(33,150,243,.18) 0%, transparent 50%),
+    radial-gradient(ellipse at 10% 90%, rgba(255,77,109,.10) 0%, transparent 50%),
+    linear-gradient(180deg,#f5fafe 0%, #ffffff 100%);
+  overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(25,118,210,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(25,118,210,.04) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);
+}
+.hero-grid{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:8px 16px;border-radius:999px;
+  background:linear-gradient(135deg,rgba(33,150,243,.10),rgba(33,150,243,.04));
+  border:1px solid rgba(33,150,243,.25);
+  color:var(--blue-deep);font-size:13px;font-weight:700;
+  margin-bottom:24px;
+}
+.hero-eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(255,77,109,.18)}
+.hero h1{
+  font-size:clamp(32px,4.4vw,54px);
+  font-weight:900;line-height:1.28;letter-spacing:.01em;
+  margin-bottom:24px;
+}
+.hero h1 .accent{
+  background:linear-gradient(135deg,var(--accent-start),var(--accent-end));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero h1 .blue{
+  background:linear-gradient(135deg,var(--blue-deep),var(--blue-bright));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p.lead{
+  font-size:16.5px;color:var(--ink-soft);margin-bottom:32px;max-width:560px;
+}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:16px 30px;border-radius:999px;
+  font-weight:700;font-size:15px;
+  transition:.25s;cursor:pointer;border:0;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--blue-deep) 0%,var(--blue-bright) 100%);
+  color:#fff;
+  box-shadow:0 14px 30px rgba(10,78,163,.35);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 20px 40px rgba(10,78,163,.45)}
+.btn-secondary{
+  background:#fff;color:var(--blue-deep);
+  border:1.5px solid var(--blue-pale);
+  box-shadow:var(--shadow-sm);
+}
+.btn-secondary:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
+.btn .arrow{transition:.25s}
+.btn:hover .arrow{transform:translateX(4px)}
+
+.hero-trust{
+  display:flex;gap:28px;margin-top:40px;flex-wrap:wrap;
+  padding-top:28px;border-top:1px solid var(--line);
+}
+.trust-item{display:flex;align-items:center;gap:12px}
+.trust-num{
+  font-family:'Montserrat',sans-serif;font-weight:900;font-size:30px;
+  background:linear-gradient(135deg,var(--blue-deep),var(--blue-bright));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  line-height:1;
+}
+.trust-label{font-size:12.5px;color:var(--gray);line-height:1.4;font-weight:500}
+
+.hero-visual{position:relative}
+.hero-photo-wrap{
+  position:relative;border-radius:var(--radius-lg);overflow:hidden;
+  box-shadow:var(--shadow-lg);
+  aspect-ratio:4/3;
+}
+.hero-photo-wrap img{
+  width:100%;height:100%;object-fit:cover;
+  display:block;transition:transform 8s ease;
+}
+.hero-photo-wrap:hover img{transform:scale(1.05)}
+.hero-photo-wrap::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 50%,rgba(10,35,64,.40) 100%);
+  pointer-events:none;
+}
+.hero-photo-caption{
+  position:absolute;left:24px;right:24px;bottom:22px;z-index:2;
+  color:#fff;font-size:13px;font-weight:700;letter-spacing:.04em;
+  text-shadow:0 2px 8px rgba(0,0,0,.4);
+  display:flex;align-items:center;gap:10px;
+}
+.hero-photo-caption::before{
+  content:"";width:30px;height:2px;background:#fff;
+}
+.hero-card-stat{
+  position:absolute;width:230px;
+  background:#fff;border-radius:20px;padding:18px 20px;
+  box-shadow:var(--shadow-lg);
+  display:flex;align-items:center;gap:14px;z-index:3;
+}
+.hero-card-stat.s1{top:-18px;right:-12px;animation:float 6s ease-in-out infinite}
+.hero-card-stat.s2{top:-18px;left:-12px;animation:float 6s ease-in-out infinite -3s}
+.hero-card-stat.s3{bottom:-18px;left:35%;transform:translateX(-50%);animation:float 6s ease-in-out infinite -1.5s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.stat-icon{
+  width:44px;height:44px;border-radius:12px;
+  display:grid;place-items:center;flex-shrink:0;
+}
+.stat-icon.b{background:var(--blue-pale);color:var(--blue-deep)}
+.stat-icon.r{background:#ffe9ee;color:var(--accent)}
+.stat-text strong{display:block;font-size:13px;font-weight:700;line-height:1.3}
+.stat-text small{font-size:11px;color:var(--gray)}
+
+section{padding:110px 0;position:relative}
+.sec-head{text-align:center;margin-bottom:56px}
+.sec-eyebrow{
+  font-family:'Montserrat',sans-serif;
+  font-size:13px;font-weight:700;letter-spacing:.22em;
+  color:var(--blue);margin-bottom:14px;text-transform:uppercase;
+}
+.sec-title{
+  font-size:clamp(28px,3.4vw,40px);font-weight:900;line-height:1.35;
+  margin-bottom:18px;
+}
+.sec-title .accent{
+  background:linear-gradient(135deg,var(--accent-start),var(--accent-end));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.sec-lead{font-size:16px;color:var(--ink-soft);max-width:680px;margin:0 auto}
+
+.support{background:linear-gradient(180deg,#fff 0%, var(--blue-mist) 100%)}
+.support-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-bottom:48px}
+.support-card{
+  background:#fff;border-radius:var(--radius-lg);
+  overflow:hidden;border:1px solid var(--line);
+  transition:.35s;display:flex;flex-direction:column;
+}
+.support-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--blue-pale)}
+.support-img{
+  position:relative;aspect-ratio:1/1;overflow:hidden;
+  background:linear-gradient(135deg,#fef0f3,#fff5f0);
+  display:flex;align-items:center;justify-content:center;
+}
+.support-img img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .8s}
+.support-card:hover .support-img img{transform:scale(1.06)}
+.support-tag{
+  position:absolute;top:14px;left:14px;z-index:2;
+  background:linear-gradient(135deg,var(--accent-start),var(--accent-end));
+  color:#fff;font-weight:900;font-size:13px;
+  padding:6px 14px;border-radius:999px;
+  box-shadow:0 6px 14px rgba(255,77,109,.4);
+}
+.support-body{padding:24px 24px 28px}
+.support-body h3{font-size:19px;font-weight:900;margin-bottom:8px}
+.support-body p{font-size:14px;color:var(--ink-soft);line-height:1.8}
+.support-cost{
+  display:inline-flex;align-items:center;gap:8px;margin-top:14px;
+  padding:6px 12px;border-radius:8px;
+  background:var(--blue-mist);color:var(--blue-deep);
+  font-size:12px;font-weight:700;
+}
+.support-cost::before{content:"✓";color:var(--accent)}
+
+.support-banner{
+  background:linear-gradient(135deg,var(--blue-deep) 0%,var(--blue-bright) 100%);
+  color:#fff;border-radius:var(--radius-lg);
+  padding:40px 48px;display:flex;align-items:center;justify-content:space-between;gap:30px;
+  position:relative;overflow:hidden;
+  box-shadow:0 24px 60px rgba(10,78,163,.30);
+}
+.support-banner::before{
+  content:"";position:absolute;width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#ffb27a,var(--accent-end) 70%);
+  top:-100px;right:-80px;opacity:.4;
+}
+.support-banner-text{position:relative;z-index:2}
+.support-banner h3{font-size:22px;font-weight:900;margin-bottom:6px;line-height:1.5}
+.support-banner p{font-size:14px;color:rgba(255,255,255,.9);line-height:1.7}
+.support-banner-num{
+  position:relative;z-index:2;font-family:'Montserrat',sans-serif;
+  font-size:84px;font-weight:900;line-height:1;letter-spacing:-.04em;
+  background:linear-gradient(135deg,#fff7d6,#ffd97a);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  flex-shrink:0;
+}
+.support-banner-num small{font-size:30px;color:rgba(255,255,255,.95);-webkit-text-fill-color:#fff}
+.disclaimer{
+  display:block;max-width:980px;margin:14px auto 0;
+  font-size:12px;line-height:1.7;color:var(--gray);
+  text-align:center;padding:0 16px;letter-spacing:.02em;
+}
+.disclaimer.on-dark{color:rgba(255,255,255,.7)}
+
+.problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:50px}
+.problem-card{
+  background:#fff;border-radius:var(--radius);
+  padding:32px 28px;text-align:center;
+  border:1px solid var(--line);transition:.3s;
+}
+.problem-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--blue-pale)}
+.problem-emoji{
+  width:64px;height:64px;border-radius:18px;
+  background:linear-gradient(135deg,var(--blue-pale),#fff);
+  display:grid;place-items:center;margin:0 auto 20px;
+  font-size:30px;border:1px solid var(--blue-pale);
+}
+.problem-card h3{font-size:18px;font-weight:700;margin-bottom:10px}
+.problem-card p{font-size:14px;color:var(--ink-soft);line-height:1.7}
+.problem-arrow{
+  text-align:center;margin:36px auto;
+  font-size:32px;color:var(--blue);
+  animation:bounce 2s ease-in-out infinite;
+}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+.problem-answer{
+  background:linear-gradient(135deg,var(--blue-deep) 0%,var(--blue-bright) 100%);
+  color:#fff;border-radius:var(--radius-lg);
+  padding:48px 40px;text-align:center;
+  position:relative;overflow:hidden;
+  box-shadow:0 24px 60px rgba(10,78,163,.30);
+}
+.problem-answer::before{
+  content:"";position:absolute;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#ffb27a,var(--accent-end) 70%);
+  top:-100px;right:-80px;opacity:.4;
+}
+.problem-answer h3{
+  font-size:clamp(22px,2.6vw,32px);font-weight:900;line-height:1.5;
+  position:relative;z-index:2;
+}
+.problem-answer h3 .hl{
+  background:linear-gradient(135deg,#fff7d6,#ffd97a);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  font-size:1.15em;
+}
+
+.service{background:linear-gradient(180deg,var(--blue-mist) 0%,#fff 100%)}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.service-grid > .service-card:nth-child(n+4){grid-column:span 1}
+.service-icon-card .service-photo{
+  background:linear-gradient(135deg,var(--blue-deep),var(--blue-bright));
+  display:flex;align-items:center;justify-content:center;
+}
+.service-icon-card .service-photo svg{width:90px;height:90px;color:#fff;opacity:.95}
+.service-icon-card .service-photo::after{display:none}
+.service-card{
+  position:relative;background:#fff;border-radius:var(--radius-lg);
+  border:1px solid var(--line);
+  transition:.35s;overflow:hidden;
+}
+.service-card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--blue-deep),var(--blue-bright));
+  transform:scaleX(0);transform-origin:left;transition:.4s;z-index:5;
+}
+.service-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.service-card:hover::before{transform:scaleX(1)}
+.service-photo{
+  aspect-ratio:16/10;overflow:hidden;position:relative;
+  background:linear-gradient(135deg,var(--blue-deep),var(--blue-bright));
+}
+.service-photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.service-card:hover .service-photo img{transform:scale(1.06)}
+.service-photo::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(10,78,163,.05) 0%,rgba(10,78,163,.20) 100%);
+}
+.service-body{padding:32px 28px}
+.service-num{
+  font-family:'Montserrat',sans-serif;
+  font-size:13px;font-weight:700;color:var(--blue);letter-spacing:.15em;
+  margin-bottom:14px;
+}
+.service-body h3{font-size:20px;font-weight:900;margin-bottom:14px;line-height:1.4}
+.service-body p{font-size:14.5px;color:var(--ink-soft);line-height:1.85}
+.service-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.service-tag{
+  font-size:11.5px;font-weight:600;padding:5px 12px;
+  background:var(--blue-mist);color:var(--blue-deep);
+  border-radius:999px;
+}
+
+.pillars{
+  background:
+    radial-gradient(ellipse at top,rgba(33,150,243,.08),transparent 70%),
+    var(--blue-mist);
+}
+.pillar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.pillar{text-align:center;padding:20px}
+.pillar-circle{
+  width:170px;height:170px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,var(--blue-bright),var(--blue-deep) 90%);
+  display:grid;place-items:center;margin:0 auto 24px;
+  color:#fff;
+  box-shadow:
+    inset 0 -10px 30px rgba(0,0,0,.18),
+    inset 0 10px 30px rgba(255,255,255,.25),
+    0 24px 50px rgba(10,78,163,.35);
+  position:relative;
+}
+.pillar-circle::before{
+  content:"";position:absolute;inset:6px;border-radius:50%;
+  background:linear-gradient(140deg,rgba(255,255,255,.20),transparent 50%);
+}
+.pillar-circle span{
+  position:relative;z-index:2;
+  font-size:34px;font-weight:900;letter-spacing:.04em;
+}
+.pillar h3{font-size:18px;font-weight:700;margin-bottom:10px}
+.pillar p{font-size:14px;color:var(--ink-soft);line-height:1.85}
+
+.why-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.why-list{display:flex;flex-direction:column;gap:20px}
+.why-item{
+  display:flex;gap:20px;padding:24px;border-radius:var(--radius);
+  background:#fff;border:1px solid var(--line);transition:.3s;
+}
+.why-item:hover{transform:translateX(6px);box-shadow:var(--shadow)}
+.why-num{
+  flex-shrink:0;width:48px;height:48px;border-radius:14px;
+  background:linear-gradient(135deg,var(--accent-start),var(--accent-end));
+  color:#fff;display:grid;place-items:center;
+  font-family:'Montserrat',sans-serif;font-weight:900;font-size:18px;
+  box-shadow:0 8px 18px rgba(255,77,109,.30);
+}
+.why-content h4{font-size:17px;font-weight:700;margin-bottom:6px}
+.why-content p{font-size:14px;color:var(--ink-soft);line-height:1.7}
+
+.why-visual{
+  position:relative;border-radius:var(--radius-lg);overflow:hidden;
+  background:linear-gradient(140deg,var(--blue-deep),var(--blue-bright));
+  padding:48px 36px;color:#fff;
+  box-shadow:var(--shadow-lg);
+}
+.why-visual::before{
+  content:"";position:absolute;width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#ffb27a,var(--accent-end) 70%);
+  top:-100px;right:-90px;opacity:.5;
+}
+.why-visual-tag{
+  font-size:11px;font-weight:700;letter-spacing:.2em;
+  color:rgba(255,255,255,.8);text-transform:uppercase;margin-bottom:12px;
+  position:relative;z-index:2;
+}
+.why-visual h3{
+  font-size:24px;font-weight:900;line-height:1.5;margin-bottom:20px;
+  position:relative;z-index:2;
+}
+.why-visual p{
+  font-size:14.5px;line-height:1.9;color:rgba(255,255,255,.92);
+  position:relative;z-index:2;margin-bottom:28px;
+}
+.why-quote{
+  background:rgba(255,255,255,.12);
+  border-left:3px solid #ffd97a;
+  padding:18px 22px;border-radius:0 12px 12px 0;
+  position:relative;z-index:2;
+  backdrop-filter:blur(10px);
+}
+.why-quote p{font-size:13.5px;line-height:1.8;margin:0;color:rgba(255,255,255,.95)}
+
+/* === Mission section === */
+.mission{
+  background:
+    radial-gradient(ellipse at 90% 10%, rgba(33,150,243,.10), transparent 55%),
+    radial-gradient(ellipse at 10% 90%, rgba(255,138,76,.10), transparent 55%),
+    #fff;
+}
+.mission-grid{
+  display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center;
+}
+.mission-illust{
+  position:relative;border-radius:var(--radius-lg);overflow:hidden;
+  box-shadow:var(--shadow-lg);
+  background:linear-gradient(135deg,#cfe7fa,#e8f3ff);
+  aspect-ratio:4/5;
+}
+.mission-illust img{
+  width:100%;height:100%;object-fit:cover;object-position:center top;
+}
+.mission-illust::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 70%,rgba(10,78,163,.15));
+  pointer-events:none;
+}
+.mission-text .sec-eyebrow{margin-bottom:14px}
+.mission-text h2{
+  font-size:clamp(26px,3.2vw,38px);font-weight:900;line-height:1.45;margin-bottom:24px;
+}
+.mission-text h2 .accent{
+  background:linear-gradient(135deg,var(--accent-start),var(--accent-end));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.mission-text p{
+  font-size:15px;line-height:1.95;color:var(--ink-soft);margin-bottom:18px;
+}
+.mission-text p:last-child{margin-bottom:0}
+.mission-text strong.brand{
+  background:linear-gradient(135deg,var(--blue-deep),var(--blue-bright));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  font-weight:900;font-size:1.1em;
+}
+
+/* === Strength section === */
+.strength{
+  background:linear-gradient(180deg,var(--blue-mist) 0%,#fff 100%);
+}
+.strength-card{
+  background:#fff;
+  border-radius:var(--radius-lg);
+  padding:56px 56px;
+  box-shadow:var(--shadow);
+  border:1px solid var(--line);
+  position:relative;overflow:hidden;
+  max-width:980px;margin:0 auto;
+}
+.strength-card::before{
+  content:"";position:absolute;top:0;left:0;width:6px;height:100%;
+  background:linear-gradient(180deg,var(--accent-start),var(--accent-end));
+}
+.strength-card::after{
+  content:"";position:absolute;width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,rgba(33,150,243,.18),transparent 70%);
+  bottom:-80px;right:-80px;
+}
+.strength-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'Montserrat',sans-serif;
+  font-size:12px;font-weight:700;letter-spacing:.22em;
+  color:var(--accent);margin-bottom:14px;text-transform:uppercase;
+  position:relative;z-index:2;
+}
+.strength-eyebrow::before{
+  content:"";width:24px;height:2px;
+  background:linear-gradient(90deg,var(--accent-start),var(--accent-end));
+}
+.strength-card h2{
+  font-size:clamp(24px,2.8vw,32px);font-weight:900;line-height:1.5;
+  margin-bottom:24px;position:relative;z-index:2;
+}
+.strength-card p{
+  font-size:15px;line-height:2;color:var(--ink-soft);
+  position:relative;z-index:2;margin-bottom:16px;
+}
+.strength-card p:last-child{margin-bottom:0}
+.strength-tags{
+  display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;
+  position:relative;z-index:2;
+}
+.strength-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 16px;border-radius:999px;
+  background:var(--blue-mist);color:var(--blue-deep);
+  font-size:12.5px;font-weight:700;
+  border:1px solid rgba(25,118,210,.15);
+}
+.strength-tag::before{content:"●";color:var(--accent);font-size:8px}
+
+.flow{background:linear-gradient(180deg,#fff 0%, var(--blue-mist) 100%)}
+.flow-image-wrap{
+  background:#fff;
+  border-radius:var(--radius-lg);
+  padding:40px 36px;
+  box-shadow:var(--shadow);
+  border:1px solid var(--line);
+  text-align:center;
+}
+.flow-image-wrap img{
+  width:100%;max-width:1100px;height:auto;margin:0 auto;
+}
+
+.cta-banner{
+  background:
+    radial-gradient(ellipse at 70% 20%, rgba(255,138,76,.30) 0%, transparent 50%),
+    linear-gradient(135deg,var(--blue-deep) 0%,var(--blue) 100%);
+  color:#fff;text-align:center;padding:90px 24px;
+  position:relative;overflow:hidden;
+}
+.cta-banner::before{
+  content:"";position:absolute;width:380px;height:380px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#ffb27a,var(--accent-end) 70%);
+  top:-150px;left:-100px;opacity:.35;filter:blur(2px);
+}
+.cta-banner > *{position:relative;z-index:2}
+.cta-banner h2{
+  font-size:clamp(26px,3.4vw,40px);font-weight:900;line-height:1.45;margin-bottom:18px;
+}
+.cta-banner p{font-size:16px;color:rgba(255,255,255,.92);margin-bottom:36px;max-width:600px;margin-left:auto;margin-right:auto}
+.cta-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-light{
+  background:#fff;color:var(--blue-deep);
+  box-shadow:0 14px 30px rgba(0,0,0,.20);
+}
+.btn-light:hover{transform:translateY(-3px);box-shadow:0 20px 40px rgba(0,0,0,.30)}
+.btn-ghost{
+  background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5);
+}
+.btn-ghost:hover{background:rgba(255,255,255,.10);border-color:#fff;transform:translateY(-2px)}
+
+.company-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:60px;align-items:center}
+.company-info dl{display:grid;grid-template-columns:140px 1fr;gap:18px 24px}
+.company-info dt{
+  font-size:13px;font-weight:700;color:var(--blue-deep);
+  padding-top:2px;
+  border-left:3px solid var(--blue);padding-left:14px;
+}
+.company-info dd{font-size:14.5px;color:var(--ink);line-height:1.8}
+.company-info dd a{color:var(--blue);font-weight:600}
+
+.footer{
+  background:linear-gradient(180deg,#0a1c33 0%,#06122a 100%);
+  color:rgba(255,255,255,.7);padding:70px 0 30px;
+}
+.footer-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr 1fr;gap:40px;margin-bottom:50px}
+.footer .logo{margin-bottom:18px}
+.footer .logo-text strong{color:#fff}
+.footer .logo-text span{color:rgba(255,255,255,.5)}
+.footer-desc{font-size:13.5px;line-height:1.85;color:rgba(255,255,255,.6)}
+.footer h5{
+  font-size:13px;font-weight:700;color:#fff;margin-bottom:18px;
+  letter-spacing:.04em;
+}
+.footer ul{list-style:none}
+.footer ul li{margin-bottom:10px}
+.footer ul a{font-size:13.5px;color:rgba(255,255,255,.65);transition:.2s}
+.footer ul a:hover{color:#fff}
+.footer-contact p{font-size:13.5px;line-height:1.7;margin-bottom:6px}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.10);
+  padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  font-size:12px;color:rgba(255,255,255,.45);
+}
+
+@media (max-width:980px){
+  .hero{padding:120px 0 70px}
+  .hero-grid{grid-template-columns:1fr;gap:48px}
+  .hero-visual{max-width:560px;margin:0 auto;width:100%}
+  .nav-links{display:none}
+  .nav-toggle{display:block}
+  .support-grid,.problem-grid,.service-grid,.pillar-grid{grid-template-columns:1fr;gap:18px}
+  .mission-grid{grid-template-columns:1fr;gap:36px}
+  .mission-illust{max-width:380px;margin:0 auto}
+  .strength-card{padding:40px 28px}
+  .why-grid,.company-grid{grid-template-columns:1fr;gap:40px}
+  .flow-image-wrap{padding:24px 16px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:30px}
+  section{padding:80px 0}
+  .support-banner{flex-direction:column;text-align:center;padding:36px 28px}
+  .support-banner-num{font-size:64px}
+  .hero-card-stat{width:200px}
+}
+@media (max-width:560px){
+  .hero h1{font-size:30px}
+  .hero-trust{gap:18px}
+  .trust-num{font-size:24px}
+  .hero-card-stat{width:180px;padding:14px}
+  .hero-card-stat.s1{right:-6px;top:-12px}
+  .hero-card-stat.s2{left:-6px;top:-12px}
+  .hero-card-stat.s3{bottom:-12px;left:50%;transform:translateX(-50%)}
+  .footer-grid{grid-template-columns:1fr}
+  .company-info dl{grid-template-columns:1fr;gap:6px 0}
+  .company-info dt{margin-top:14px}
+  .pillar-circle{width:140px;height:140px}
+  .pillar-circle span{font-size:28px}
+}
+
+.reveal{opacity:0;transform:translateY(20px);transition:.8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container nav">
+    <a href="#" class="logo">
+      <img src="images/assets/logo-mark.png" alt="MOPPs" class="logo-img">
+      <div class="logo-text">
+        <strong>MOPPs</strong>
+        <span>株式会社モップス</span>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="#support">サポート内容</a>
+      <a href="#mission">ミッション</a>
+      <a href="#service">サービス内容</a>
+      <a href="#strength">強み</a>
+      <a href="#flow">流れ</a>
+      <a href="#company">会社概要</a>
+      <a href="#contact" class="nav-cta">無料相談はこちら</a>
+    </nav>
+    <button class="nav-toggle" aria-label="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-text reveal">
+        <div class="brand-headline">0円選挙<span class="small">.COM</span></div>
+        <div class="hero-eyebrow">
+          <span class="dot"></span>
+          京都大学大学院生発・選挙支援サービス
+        </div>
+        <h1>
+          <span class="accent">持ち出し0円</span>から、<br>
+          挑戦できる<span class="blue">選挙</span>へ。
+        </h1>
+        <p class="lead">
+          地盤・看板・カバンがなくても、志を実現できる社会を。<br>
+          選挙カー・選挙ポスター・選挙ビラを<strong>公費負担のみ</strong>で。<br>
+          専門性と法的知見で、あなたの挑戦を全力で支えます。
+        </p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary">
+            無料で相談してみる
+            <span class="arrow">→</span>
+          </a>
+          <a href="#support" class="btn btn-secondary">
+            サポート内容を見る
+          </a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-item">
+            <div class="trust-num">¥0<small style="font-size:.45em">〜</small></div>
+            <div class="trust-label">候補者の<br>持ち出し費用</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-num">多数</div>
+            <div class="trust-label">ゼロからの<br>当選実績</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-num">京大発</div>
+            <div class="trust-label">京都大学現役大学院生発ベンチャー</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="hero-photo-wrap">
+          <img src="images/assets/hero-group.jpg" alt="0円選挙.com 挑戦者を全力で支える現場" loading="eager">
+        </div>
+        <div class="hero-card-stat s1">
+          <div class="stat-icon b">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+          </div>
+          <div class="stat-text">
+            <strong>選挙・政治活動に集中</strong>
+            <small>デジタルと選挙ツールで活動を全力サポート</small>
+          </div>
+        </div>
+        <div class="hero-card-stat s2">
+          <div class="stat-icon r">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="stat-text">
+            <strong>法的リスクに対応</strong>
+            <small>複雑な選挙関連法令にも専門の知見で安心</small>
+          </div>
+        </div>
+        <div class="hero-card-stat s3">
+          <div class="stat-icon b">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <div class="stat-text">
+            <strong>データと戦略で勝ち抜く</strong>
+            <small>データ分析に基づく効果的な戦略と活動の可視化</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="support" id="support">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">ZERO YEN ELECTION</div>
+      <h2 class="sec-title">公費負担で完結する<br><span class="accent">3つの選挙ツール</span></h2>
+      <p class="sec-lead">選挙カー・ポスター・ビラを、すべて公費負担の範囲内で手配。候補者持ち出し０円からの選挙も可能です。</p>
+    </div>
+
+    <div class="support-grid">
+      <div class="support-card reveal">
+        <div class="support-img">
+          <span class="support-tag">選挙カー</span>
+          <img src="images/assets/hero-group.jpg" alt="選挙カーと候補者・スタッフの集合写真">
+        </div>
+        <div class="support-body">
+          <h3>選挙カーの手配・運行</h3>
+          <p>車両のレンタルから音響設備、看板の制作、運行計画まで一括サポート。法定範囲内で最大限の活動効果を引き出します。</p>
+          <span class="support-cost">公費負担で対応可能</span>
+        </div>
+      </div>
+
+      <div class="support-card reveal">
+        <div class="support-img">
+          <span class="support-tag">選挙ポスター</span>
+          <img src="images/assets/poster-sample.jpg" alt="選挙ポスター制作サンプル">
+        </div>
+        <div class="support-body">
+          <h3>選挙ポスターの制作</h3>
+          <p>「印象に残る一枚」を、プロのデザイナーと選挙経験者が二人三脚で制作。掲示板貼り出しまで責任を持って対応します。</p>
+          <span class="support-cost">公費負担で対応可能</span>
+        </div>
+      </div>
+
+      <div class="support-card reveal">
+        <div class="support-img">
+          <span class="support-tag">選挙ビラ</span>
+          <img src="images/assets/flyer-sample.jpg" alt="選挙ビラ制作サンプル">
+        </div>
+        <div class="support-body">
+          <h3>選挙ビラの制作・配布</h3>
+          <p>政策を「届く言葉」で。デザインから印刷、証紙の管理、配布計画までトータルでサポート。法定枚数を最大限活用します。</p>
+          <span class="support-cost">公費負担で対応可能</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="support-banner reveal">
+      <div class="support-banner-text">
+        <h3>3点セットすべて、候補者の持ち出しは0円。</h3>
+        <p>公費負担制度を最大限活用することで、資金面の不安なく政策と活動に集中できる環境を実現します。</p>
+      </div>
+      <div class="support-banner-num"><small>持ち出し</small>¥0～</div>
+    </div>
+    <p class="disclaimer reveal">※納品時の交通費やオプションサービス、その他特別な仕様変更等の際は別途費用が発生することがあります。</p>
+  </div>
+</section>
+
+<section id="problem">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">PROBLEM</div>
+      <h2 class="sec-title">未だ「<span class="accent">地盤・看板・カバン</span>」がないと、<br>正攻法による政治への挑戦は難しい——</h2>
+      <p class="sec-lead">志があっても、現実にぶつかる三つの壁。私たちは、ここから変えていきます。</p>
+    </div>
+
+    <div class="problem-grid">
+      <div class="problem-card reveal">
+        <div class="problem-emoji">💰</div>
+        <h3>資金の壁</h3>
+        <p>選挙活動には数百万円の費用がかかると言われ、 多くの志ある人が一歩を踏み出せずにいます。</p>
+      </div>
+      <div class="problem-card reveal">
+        <div class="problem-emoji">📣</div>
+        <h3>知名度・組織力の壁</h3>
+        <p>地盤も後援会もない新人候補。 想いや情報を、どう有権者へ届けるか——その道筋が見えにくいのが現状です。</p>
+      </div>
+      <div class="problem-card reveal">
+        <div class="problem-emoji">📜</div>
+        <h3>法律の壁</h3>
+        <p>公職選挙法は複雑で、些細な違反でも当選無効に。 専門家のサポートなしでは不安が残ります。</p>
+      </div>
+    </div>
+
+    <div class="problem-arrow reveal">▼</div>
+
+    <div class="problem-answer reveal">
+      <h3>
+        MOPPsなら、<span class="hl">公費負担のみ</span>で<br>
+        持ち出し0円の選挙活動が実現できます。
+      </h3>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Mission section ============ -->
+<section class="mission" id="mission">
+  <div class="container">
+    <div class="mission-grid">
+      <div class="mission-illust reveal">
+        <img src="images/assets/mission-illust.jpg" alt="熱意ある候補者のイメージイラスト">
+      </div>
+      <div class="mission-text reveal">
+        <div class="sec-eyebrow">OUR MISSION</div>
+        <h2>「<span class="accent">熱意ある人</span>」が、立候補をためらわずに<br>真正面から行動できる社会へ。</h2>
+        <p>現在、地方を中心に、少子高齢化とともに政治の「なり手不足」が深刻な課題となっています。しかし、既存の制度ではこの課題への対応が追いついていないのが現状です。また、最近では奇をてらった活動なども増えてきており、私たちは、制度が届かない隙間にある社会課題を、運用面からのイノベーションで突破したいと考えました。</p>
+        <p>選挙においては、依然として多額の資金や知名度が不可欠であるという認識が根強く、また、最近では奇をてらった過激な活動なども増えてきており、志ある人が立候補をためらってしまう現状があります。しかし、本来政治を担うべきは「資金力」や「知名度」など「組織力」ではなく、地域を変えたいという<strong>「熱意」</strong>や<strong>「政策」</strong>であるはずです。</p>
+        <p>その想いから誕生したのが、<strong class="brand">「0円選挙.com」</strong>です。私たちは、京都大学の大学院で学ぶ社会人学生を中心に、選挙活動や政策立案等の経験を持つプロフェッショナルが集まったチームです。慣習という大きな壁を取り払い、誰もが挑戦しやすい新しい政治のスタンダードを創り出します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="service" id="service">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">OUR BUSINESS</div>
+      <h2 class="sec-title">サービス内容</h2>
+      <p class="sec-lead">選挙・政治・行政分野を、専門性と現場感覚、そしてデジタル技術でつなぐ五つのサービス領域。</p>
+    </div>
+
+    <div class="service-grid">
+      <!-- SERVICE 01 -->
+      <div class="service-card reveal">
+        <div class="service-photo">
+          <img src="images/assets/business-meeting.jpg" alt="情報提供と活動支援">
+        </div>
+        <div class="service-body">
+          <div class="service-num">SERVICE 01</div>
+          <h3>選挙・政治の<br>情報提供と活動支援</h3>
+          <p>資金や知名度の壁を打破し、低コストで政策本位の活動ができるよう支援。公費負担の活用からデジタル対応まで網羅的にサポートします。</p>
+          <div class="service-tags">
+            <span class="service-tag">選挙カー手配</span>
+            <span class="service-tag">ポスター制作</span>
+            <span class="service-tag">ビラ・チラシ</span>
+            <span class="service-tag">政策サポート</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERVICE 02 (NEW: 立候補手続き代理) -->
+      <div class="service-card reveal">
+        <div class="service-photo">
+          <img src="images/assets/service02-docs.svg" alt="立候補手続き代理（書類・行政書士）">
+        </div>
+        <div class="service-body">
+          <div class="service-num">SERVICE 02</div>
+          <h3>立候補手続きの<br>代理・支援</h3>
+          <p>不備や遅れが致命傷となる厳格かつ膨大な立候補関係手続きを、弊社所属の専門行政書士が確実に代理・支援。候補者は安心して選挙活動に集中できます。</p>
+          <div class="service-tags">
+            <span class="service-tag">行政書士による代理</span>
+            <span class="service-tag">書類作成・提出</span>
+            <span class="service-tag">期限管理</span>
+            <span class="service-tag">完全コンプライアンス</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERVICE 03 (旧02: データ活用) -->
+      <div class="service-card reveal">
+        <div class="service-photo">
+          <img src="images/assets/business-data.jpg" alt="データ活用と可視化">
+        </div>
+        <div class="service-body">
+          <div class="service-num">SERVICE 03</div>
+          <h3>選挙・政治の<br>データ収集と活用、活動の可視化</h3>
+          <p>勘や雰囲気に頼らない緻密なデータ戦略で、効果的かつ効率的な選挙活動を実現。また、当選後も活動を可視化することで、正当な評価の実現を目指します。</p>
+          <div class="service-tags">
+            <span class="service-tag">選挙区分析</span>
+            <span class="service-tag">有権者データ</span>
+            <span class="service-tag">活動可視化</span>
+            <span class="service-tag">デジタルと学術研究連携</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERVICE 04 (NEW: 生成AI総合支援) -->
+      <div class="service-card reveal">
+        <div class="service-photo">
+          <img src="images/assets/service04-ai.svg" alt="生成AI総合支援（ニューラルネットワーク）">
+        </div>
+        <div class="service-body">
+          <div class="service-num">SERVICE 04</div>
+          <h3>生成AI<br>総合支援</h3>
+          <p>急速に進化する生成AI技術を、選挙・政治・行政の現場に効果的に導入支援。変化とスピードが求められるAI時代に、お客様の要望や状況を踏まえ確実に対応します。</p>
+          <div class="service-tags">
+            <span class="service-tag">生成AI導入支援</span>
+            <span class="service-tag">業務効率化</span>
+            <span class="service-tag">プロンプト設計</span>
+            <span class="service-tag">研修・伴走支援</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERVICE 05 (旧03: 行政) -->
+      <div class="service-card reveal">
+        <div class="service-photo">
+          <img src="images/assets/business-chart.jpg" alt="行政サービスの調査研究">
+        </div>
+        <div class="service-body">
+          <div class="service-num">SERVICE 05</div>
+          <h3>行政サービスの<br>調査研究</h3>
+          <p>政治分野に限らず、地方部に山積する課題に対し、公共政策の学術的知見と現場感覚で解決アプローチ。持続可能な社会の実現を目指します。</p>
+          <div class="service-tags">
+            <span class="service-tag">地方創生</span>
+            <span class="service-tag">公共政策</span>
+            <span class="service-tag">市民参画</span>
+            <span class="service-tag">課題解決</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pillars">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">OUR VALUES</div>
+      <h2 class="sec-title">私たちが大切にしている<br>三つの価値</h2>
+    </div>
+
+    <div class="pillar-grid">
+      <div class="pillar reveal">
+        <div class="pillar-circle"><span>専門性</span></div>
+        <h3>Expertise</h3>
+        <p>京都大学大学院での研究と、 これまでの選挙・政治分野での実務経験。 学術と実践、両輪の知見でお応えします。</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-circle"><span>信頼性</span></div>
+        <h3>Reliability</h3>
+        <p>公職選挙法等のコンプライアンスの徹底。 法的リスクを回避し、 候補者が安心して活動に集中できる環境を整えます。</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-circle"><span>革新</span></div>
+        <h3>Innovation</h3>
+        <p>古い慣習を打破し、データとデジタルで 新しい選挙のスタンダードを。 制度の隙間にある課題を、若い視点で突破します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Strength section ============ -->
+<section class="strength" id="strength">
+  <div class="container">
+    <div class="strength-card reveal">
+      <div class="strength-eyebrow">OUR STRENGTH</div>
+      <h2>京都大学大学院発、<br>次世代プロフェッショナル集団</h2>
+      <p>株式会社MOPPsは、京都大学の大学院で学んでいる現役の社会人学生を中心として起業した学生ベンチャーです。</p>
+      <p>弊社メンバーには、これまで10年以上にわたって政治の最前線で活動し多くの議員を輩出してきた者、政策立案や議会対応等に携わってきた者、地域に入って活動をしている者、法科大学院出身者、さらにはAIやデジタル分野について研究している情報系大学院生など多様な人材がおり、日々議論を交わしながら運営をしています。</p>
+      <p>政治や行政の最前線を知りつくしたメンバーと、探求心や若い発想力を持つメンバー、そこにデジタルの力を融合させた<strong>次世代のプロフェッショナル集団</strong>であること。それこそがMOPPsの強みです。</p>
+      <div class="strength-tags">
+        <span class="strength-tag">京都大学大学院 社会人学生</span>
+        <span class="strength-tag">10年以上の政治現場経験</span>
+        <span class="strength-tag">政策立案・議会対応</span>
+        <span class="strength-tag">地域活動の実践者</span>
+        <span class="strength-tag">理系大学院生</span>
+        <span class="strength-tag">法科大学院出身者</span>
+        <span class="strength-tag">AI・デジタル分野の研究者</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">WHY MOPPS</div>
+      <h2 class="sec-title">MOPPsが<span class="accent">選ばれる理由</span></h2>
+      <p class="sec-lead">「ゼロからのスタート」で多数の当選を導いた実績と、現役の京都大学大学院生による専門性。</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-list reveal">
+        <div class="why-item">
+          <div class="why-num">01</div>
+          <div class="why-content">
+            <h4>持ち出し0円・公費負担のみで対応可能</h4>
+            <p>選挙の基本となる選挙カー・ポスター・ビラの三大費用を公費負担のみで実現。候補者の資金的負担をゼロに近づけます。</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">02</div>
+          <div class="why-content">
+            <h4>現役の京都大学大学院生による専門知見</h4>
+            <p>京都大学大学院で政策・選挙を研究中の現役院生らが集結。学術的アプローチで戦略を組み立てます。</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">03</div>
+          <div class="why-content">
+            <h4>法的リスクに対応</h4>
+            <p>複雑な公職選挙法などについて、厳格にコンプライアンス管理。違反リスクを未然に防ぐことで、安心して活動できます。</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">04</div>
+          <div class="why-content">
+            <h4>当選前から当選後まで一気通貫で全力サポート</h4>
+            <p>選挙活動の支援だけでなく、政策立案や当選後の政治活動まで一気通貫で支援可能。当選後の政策活動も見据えた本質的なサポートを提供します。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="why-visual reveal">
+        <div class="why-visual-tag">OUR PHILOSOPHY</div>
+        <h3>地盤・看板・カバンがなくても、<br>志を実現できる社会へ。</h3>
+        <p>特に地方において政治家のなり手不足が進む中、資金や知名度の差が志ある人の挑戦を阻んでいます。専門性と革新性で古い慣習を打破し、誰もが政治の門戸を叩ける新しいスタンダードを創り出します。</p>
+        <div class="why-quote">
+          <p>データ分析に基づいた緻密な戦略と情熱があれば、組織力がなくとも選挙に勝てる——これまでの実践で実証してきた信念のもと、挑戦者を支え続けます。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flow" id="flow">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">FLOW</div>
+      <h2 class="sec-title">ご相談から納品・サービス実施までの流れ</h2>
+      <p class="sec-lead">お問い合わせから納品・サービス実施まで6ステップ。最短即日でご連絡いたします。</p>
+    </div>
+
+    <div class="flow-image-wrap reveal">
+      <img src="images/assets/flow-diagram.jpg" alt="ご相談から納品までの流れ：①問い合わせフォーム入力 → ②弊社確認・ご連絡 → ③見積もり案提示 → ④ご契約 → ⑤打ち合わせ → ⑥納品・サービス実施">
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner" id="contact">
+  <h2>あなたの「志」を、<br>カタチにする最初の一歩を。</h2>
+  <p>立候補をお考えの方、政治活動を始めたい方、現職だけど普段の政治活動に変化を検討している方などなど、まずはお気軽にご相談ください。相談は無料です。</p>
+  <div class="cta-buttons">
+    <a href="https://ssl.form-mailer.jp/fms/7a445ad8876451" target="_blank" rel="noopener" class="btn btn-light">
+      📧 お問い合わせフォームへ
+      <span class="arrow">→</span>
+    </a>
+    <a href="tel:050-8885-6420" class="btn btn-ghost">
+      📞 050-8885-6420
+    </a>
+  </div>
+</section>
+
+<section id="company">
+  <div class="container">
+    <div class="company-grid">
+      <div class="reveal">
+        <div class="sec-eyebrow">CORPORATE</div>
+        <h2 class="sec-title" style="text-align:left;font-size:34px;margin-bottom:20px">会社概要</h2>
+        <p style="font-size:15px;color:var(--ink-soft);line-height:1.9">
+          <strong style="background:linear-gradient(135deg,var(--accent-start),var(--accent-end));-webkit-background-clip:text;background-clip:text;color:transparent;font-size:1.15em">つなぐ、持続可能な未来へ。</strong><br><br>
+          地域をもっと豊かに。誰もが挑戦できる未来を築く——その理念のもと、京都の地から全国へ。
+        </p>
+      </div>
+      <div class="company-info reveal">
+        <dl>
+          <dt>会社名</dt>
+          <dd>株式会社MOPPs（モップス）</dd>
+          <dt>創立日</dt>
+          <dd>2026年4月</dd>
+          <dt>所在地</dt>
+          <dd>京都府京都市下京区七条通油小路東入大黒町227番地<br>第２キョートビル402</dd>
+          <dt>事業内容</dt>
+          <dd>選挙運動・政治活動支援／選挙データ収集・分析／<br>立候補手続きをはじめとする行政手続き代行／<br>生成AI導入支援・アプリ開発／行政サービスにかかる調査研究</dd>
+          <dt>連絡先</dt>
+          <dd>
+            TEL：<a href="tel:050-8885-6420">050-8885-6420</a><br>
+            Mail：<a href="mailto:senkyo@mopps.co.jp">senkyo@mopps.co.jp</a>
+          </dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#" class="logo">
+          <img src="images/assets/logo-mark.png" alt="MOPPs" class="logo-img">
+          <div class="logo-text">
+            <strong>MOPPs</strong>
+            <span>株式会社モップス</span>
+          </div>
+        </a>
+        <p class="footer-desc">
+          地域をもっと豊かに。<br>誰もが挑戦できる未来を築く。<br>京都大学院生による選挙・政治支援ベンチャー。
+        </p>
+      </div>
+      <div>
+        <h5>サービス</h5>
+        <ul>
+          <li><a href="#support">選挙カー</a></li>
+          <li><a href="#support">選挙ポスター</a></li>
+          <li><a href="#support">選挙ビラ</a></li>
+          <li><a href="#service">政策サポート</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>会社情報</h5>
+        <ul>
+          <li><a href="#company">会社概要</a></li>
+          <li><a href="#why">選ばれる理由</a></li>
+          <li><a href="#flow">サービスの流れ</a></li>
+          <li><a href="#contact">お問い合わせ</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h5>お問い合わせ</h5>
+        <p>📍 京都府京都市下京区七条通油小路東入大黒町227番地 第２キョートビル402</p>
+        <p>📞 050-8885-6420</p>
+        <p>📧 senkyo@mopps.co.jp</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 株式会社MOPPs All Rights Reserved.</div>
+      <div><a href="#" style="color:rgba(255,255,255,.55)">プライバシーポリシー</a> ｜ <a href="#" style="color:rgba(255,255,255,.55)">特定商取引法</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const toggle=document.querySelector('.nav-toggle');
+const links=document.querySelector('.nav-links');
+toggle?.addEventListener('click',()=>{
+  if(links.style.display==='flex'){links.style.display='';}
+  else{
+    Object.assign(links.style,{display:'flex',flexDirection:'column',position:'absolute',top:'74px',left:'0',right:'0',background:'#fff',padding:'20px 24px',borderBottom:'1px solid var(--line)'});
+  }
+});
+</script>
+
+</body>
+</html>

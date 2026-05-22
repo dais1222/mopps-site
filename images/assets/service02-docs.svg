@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a4ea3"/>
+      <stop offset="60%" stop-color="#1976d2"/>
+      <stop offset="100%" stop-color="#2196f3"/>
+    </linearGradient>
+    <linearGradient id="paper2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f1f6fc"/>
+    </linearGradient>
+    <linearGradient id="redStamp" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff8a4c"/>
+      <stop offset="100%" stop-color="#ff3b7a"/>
+    </linearGradient>
+    <linearGradient id="penGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a3552"/>
+      <stop offset="100%" stop-color="#0d2340"/>
+    </linearGradient>
+    <radialGradient id="glow2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#64b5f6" stop-opacity=".5"/>
+      <stop offset="100%" stop-color="#64b5f6" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow2" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0a1c33" flood-opacity=".30"/>
+    </filter>
+    <filter id="softShadow2" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0a1c33" flood-opacity=".18"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="500" fill="url(#bg2)"/>
+  <circle cx="120" cy="80" r="180" fill="url(#glow2)"/>
+  <circle cx="700" cy="420" r="200" fill="url(#glow2)"/>
+
+  <!-- Subtle grid -->
+  <g opacity=".08" stroke="#ffffff" stroke-width="1">
+    <line x1="0" y1="100" x2="800" y2="100"/>
+    <line x1="0" y1="200" x2="800" y2="200"/>
+    <line x1="0" y1="300" x2="800" y2="300"/>
+    <line x1="0" y1="400" x2="800" y2="400"/>
+    <line x1="160" y1="0" x2="160" y2="500"/>
+    <line x1="320" y1="0" x2="320" y2="500"/>
+    <line x1="480" y1="0" x2="480" y2="500"/>
+    <line x1="640" y1="0" x2="640" y2="500"/>
+  </g>
+
+  <!-- Back document (rotated slightly) -->
+  <g transform="translate(230,90) rotate(-8)" filter="url(#shadow2)">
+    <rect x="0" y="0" width="280" height="360" rx="6" fill="url(#paper2)"/>
+    <rect x="0" y="0" width="280" height="48" fill="#0a4ea3"/>
+    <text x="20" y="32" font-family="sans-serif" font-size="16" font-weight="700" fill="#fff">立候補届出書</text>
+    <!-- field labels -->
+    <g font-family="sans-serif" font-size="11" fill="#42526e">
+      <text x="20" y="80">氏 名</text>
+      <line x1="20" y1="100" x2="260" y2="100" stroke="#cdd9e8" stroke-width="1.5"/>
+      <text x="20" y="125">住 所</text>
+      <line x1="20" y1="145" x2="260" y2="145" stroke="#cdd9e8" stroke-width="1.5"/>
+      <text x="20" y="170">職 業</text>
+      <line x1="20" y1="190" x2="260" y2="190" stroke="#cdd9e8" stroke-width="1.5"/>
+      <text x="20" y="215">党 派</text>
+      <line x1="20" y1="235" x2="260" y2="235" stroke="#cdd9e8" stroke-width="1.5"/>
+      <text x="20" y="260">選挙の種類</text>
+      <line x1="20" y1="280" x2="260" y2="280" stroke="#cdd9e8" stroke-width="1.5"/>
+    </g>
+    <!-- Check marks -->
+    <g stroke="#0a4ea3" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="20" y="305" width="14" height="14" rx="2" stroke="#cdd9e8" stroke-width="1.5"/>
+      <path d="M23 312 L27 316 L33 308" stroke="#1976d2"/>
+      <rect x="20" y="330" width="14" height="14" rx="2" stroke="#cdd9e8" stroke-width="1.5"/>
+      <path d="M23 337 L27 341 L33 333" stroke="#1976d2"/>
+    </g>
+    <text x="44" y="316" font-family="sans-serif" font-size="11" fill="#0d2340" font-weight="600">受 領</text>
+    <text x="44" y="341" font-family="sans-serif" font-size="11" fill="#0d2340" font-weight="600">確 認 済</text>
+  </g>
+
+  <!-- Front document -->
+  <g transform="translate(330,140) rotate(4)" filter="url(#shadow2)">
+    <rect x="0" y="0" width="300" height="380" rx="6" fill="url(#paper2)"/>
+    <rect x="0" y="0" width="300" height="56" fill="#1976d2"/>
+    <text x="20" y="36" font-family="sans-serif" font-size="18" font-weight="900" fill="#fff">公職選挙立候補届</text>
+
+    <!-- Document content lines -->
+    <g font-family="sans-serif" font-size="10" fill="#42526e">
+      <text x="20" y="86">候補者情報</text>
+    </g>
+    <g stroke="#e3eaf3" stroke-width="1.5">
+      <line x1="20" y1="105" x2="280" y2="105"/>
+      <line x1="20" y1="125" x2="280" y2="125"/>
+      <line x1="20" y1="145" x2="280" y2="145"/>
+      <line x1="20" y1="165" x2="220" y2="165"/>
+    </g>
+
+    <g font-family="sans-serif" font-size="10" fill="#42526e">
+      <text x="20" y="195">添付書類</text>
+    </g>
+    <g stroke="#e3eaf3" stroke-width="1.5">
+      <line x1="20" y1="215" x2="280" y2="215"/>
+      <line x1="20" y1="235" x2="280" y2="235"/>
+      <line x1="20" y1="255" x2="260" y2="255"/>
+    </g>
+
+    <g font-family="sans-serif" font-size="10" fill="#42526e">
+      <text x="20" y="290">署 名</text>
+    </g>
+    <line x1="20" y1="310" x2="280" y2="310" stroke="#cdd9e8" stroke-width="1.5"/>
+
+    <!-- Red stamp / hanko -->
+    <g transform="translate(220,300)">
+      <circle cx="0" cy="0" r="36" fill="none" stroke="url(#redStamp)" stroke-width="4"/>
+      <circle cx="0" cy="0" r="26" fill="none" stroke="url(#redStamp)" stroke-width="2.5"/>
+      <text x="0" y="-4" text-anchor="middle" font-family="serif" font-size="13" font-weight="900" fill="#ff3b7a">行政</text>
+      <text x="0" y="14" text-anchor="middle" font-family="serif" font-size="13" font-weight="900" fill="#ff3b7a">書士</text>
+    </g>
+
+    <!-- Date stamp -->
+    <g transform="translate(40,355)" font-family="sans-serif" font-size="9" fill="#6b7a8f">
+      <text x="0" y="0">受付日：2026.04.01</text>
+      <text x="0" y="14" fill="#0a4ea3" font-weight="700">完了</text>
+    </g>
+  </g>
+
+  <!-- Pen -->
+  <g transform="translate(540,360) rotate(-22)" filter="url(#softShadow2)">
+    <rect x="0" y="0" width="180" height="14" rx="7" fill="url(#penGrad)"/>
+    <rect x="0" y="0" width="40" height="14" rx="7" fill="#ff3b7a"/>
+    <polygon points="180,0 200,7 180,14" fill="#42526e"/>
+    <circle cx="14" cy="7" r="3" fill="#fff" opacity=".4"/>
+  </g>
+
+  <!-- Floating tag -->
+  <g transform="translate(60,360)" filter="url(#shadow2)">
+    <rect x="0" y="0" width="170" height="60" rx="14" fill="#ffffff"/>
+    <rect x="10" y="10" width="40" height="40" rx="10" fill="#fff0f3"/>
+    <g transform="translate(30,30)" stroke="#ff3b7a" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-9 -3 L-3 3 L9 -9"/>
+    </g>
+    <text x="60" y="28" font-family="sans-serif" font-size="11" font-weight="700" fill="#0d2340">専門の行政書士が</text>
+    <text x="60" y="44" font-family="sans-serif" font-size="11" font-weight="700" fill="#0d2340">確実に代理・支援</text>
+  </g>
+</svg>
